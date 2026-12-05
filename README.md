@@ -172,7 +172,3 @@ All scripts are independent. Install only the ones you need.
 Some scripts contain a hardcoded Mastodon instance address. If you use a different server, open the corresponding script's source code and replace that address with your own instance URL.
 
 Not every script necessarily requires this change. Check the comments and configuration constants near the beginning of the source code.
-
-Один момент на будущее: когда загрузишь скрипты, стоит добавить в README ссылки непосредственно на каждый `.user.js`. Тогда человек сможет перейти из описания функции сразу к установке, не разыскивая файл в репозитории.
-
-Загрузить ответ заново
