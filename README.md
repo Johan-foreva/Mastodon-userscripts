@@ -26,7 +26,7 @@ A collection of useful Tampermonkey scripts for the multi-column interface of ve
 
 Помогает избавиться от повторов в ленте и не тратить время на публикации, которые уже встречались ранее.
 
-#### 1. Mastodon Hide Posts by Author with notes (Scroll Version) ChatGPT
+#### 2. Mastodon Hide Posts by Author with notes (Scroll Version) ChatGPT
 
 Скрытие публикаций выбранных авторов.
 
@@ -41,7 +41,7 @@ A collection of useful Tampermonkey scripts for the multi-column interface of ve
 
 Скрипт использует сканирование колонок при прокрутке, без постоянного наблюдения за всем DOM приложения.
 
-#### 2. Mastodon Notes (Article DOM + API)
+#### 3. Mastodon Notes (Article DOM + API)
 
 Система заметок и комментариев к аккаунтам авторов.
 
@@ -56,7 +56,7 @@ A collection of useful Tampermonkey scripts for the multi-column interface of ve
 
 Полезно для ведения собственной базы контекста о людях, за которыми следишь в Fediverse.
 
-#### 3. Mastodon - threaded replies 3.0 (Deck / glitch-soc)
+#### 4. Mastodon - threaded replies 3.0 (Deck / glitch-soc)
 
 Древовидное отображение ответов на публикации.
 
@@ -70,7 +70,7 @@ A collection of useful Tampermonkey scripts for the multi-column interface of ve
 
 Особенно полезно для обсуждений с большим количеством участников и вложенных ответов.
 
-#### 4. Markdown Live Preview for Mastodon glitch-soc v6.1 (ChatGPT fixed)
+#### 5. Markdown Live Preview for Mastodon glitch-soc v6.1 (ChatGPT fixed)
 
 Предварительный просмотр Markdown непосредственно в окне написания публикации.
 
@@ -124,7 +124,7 @@ Features:
 
 Keeps timelines cleaner and avoids wasting time on posts that have already appeared.
 
-#### 1. Mastodon Hide Posts by Author with notes (Scroll Version) ChatGPT
+#### 2. Mastodon Hide Posts by Author with notes (Scroll Version) ChatGPT
 
 Hide posts from selected authors.
 
@@ -139,7 +139,7 @@ Features:
 
 The script scans columns on scroll instead of continuously observing the entire application DOM.
 
-#### 2. Mastodon Notes (Article DOM + API)
+#### 3. Mastodon Notes (Article DOM + API)
 
 A personal notes and comments system for author accounts.
 
@@ -154,7 +154,7 @@ Features:
 
 Useful for maintaining your own contextual database of people you follow across the Fediverse.
 
-#### 3. Mastodon - threaded replies 3.0 (Deck / glitch-soc)
+#### 4. Mastodon - threaded replies 3.0 (Deck / glitch-soc)
 
 Hierarchical, threaded display of post replies.
 
@@ -168,7 +168,7 @@ Features:
 
 Particularly useful for discussions with many participants and nested replies.
 
-#### 4. Markdown Live Preview for Mastodon glitch-soc v6.1 (ChatGPT fixed)
+#### 5. Markdown Live Preview for Mastodon glitch-soc v6.1 (ChatGPT fixed)
 
 Live Markdown preview directly inside the post composer.
 
