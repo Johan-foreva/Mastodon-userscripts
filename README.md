@@ -59,15 +59,7 @@ A collection of useful Tampermonkey scripts for the multi-column interface of ve
 
 Особенно полезно для обсуждений с большим количеством участников и вложенных ответов.
 
-#### 4. Button triggers LI click & hide menu
-
-Небольшое, но полезное изменение поведения интерфейса загрузки изображений.
-
-В стандартном интерфейсе при нажатии на кнопку добавления вложения появляется меню с выбором между загрузкой изображения и ненужным в данном случае графическим редактором.
-
-Скрипт убирает этот лишний шаг: нажатие кнопки сразу вызывает действие загрузки изображения.
-
-#### 5. Markdown Live Preview for Mastodon glitch-soc v6.1 (ChatGPT fixed)
+#### 4. Markdown Live Preview for Mastodon glitch-soc v6.1 (ChatGPT fixed)
 
 Предварительный просмотр Markdown непосредственно в окне написания публикации.
 
@@ -154,15 +146,7 @@ Features:
 
 Particularly useful for discussions with many participants and nested replies.
 
-#### 4. Button triggers LI click & hide menu
-
-A small but useful improvement to the image attachment workflow.
-
-By default, clicking the attachment button opens a menu offering a choice between uploading an image and using an unnecessary drawing tool.
-
-This script removes that extra step: clicking the button immediately triggers the image upload action.
-
-#### 5. Markdown Live Preview for Mastodon glitch-soc v6.1 (ChatGPT fixed)
+#### 4. Markdown Live Preview for Mastodon glitch-soc v6.1 (ChatGPT fixed)
 
 Live Markdown preview directly inside the post composer.
 
