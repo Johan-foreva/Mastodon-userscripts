@@ -15,6 +15,17 @@ A collection of useful Tampermonkey scripts for the multi-column interface of ve
 
 ### Скрипты
 
+#### 1. Mastodon Hide Read Posts Scroll vTest (Observer fix) with boosts
+
+Скрытие уже прочитанных публикаций при прокрутке ленты.
+
+Возможности:
+- Автоматическое скрытие просмотренных постов — чтобы не заблудиться в ленте.
+- Учитываются не только оригинальные публикации, но и бусты.
+- Устранение повторного появления уже просмотренных публикаций и последующих бустов этих публикаций.
+
+Помогает избавиться от повторов в ленте и не тратить время на публикации, которые уже встречались ранее.
+
 #### 1. Mastodon Hide Posts by Author with notes (Scroll Version) ChatGPT
 
 Скрытие публикаций выбранных авторов.
@@ -101,6 +112,17 @@ This repository contains Tampermonkey userscripts adapted for that interface. Th
 **All scripts are designed for the multi-column Deck interface**, particularly the Mastodon / glitch-soc implementation.
 
 ### Scripts
+
+#### 1. Mastodon Hide Read Posts Scroll vTest (Observer fix) with boosts
+
+Hide posts that have already been viewed while scrolling through the timeline.
+
+Features:
+- Automatically hide previously viewed posts.
+- Track both original posts and boosts.
+- Prevent previously viewed posts and their subsequent boosts from cluttering the timeline again.
+
+Keeps timelines cleaner and avoids wasting time on posts that have already appeared.
 
 #### 1. Mastodon Hide Posts by Author with notes (Scroll Version) ChatGPT
 
