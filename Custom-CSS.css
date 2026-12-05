@@ -1,0 +1,261 @@
+/* Подсветка репостов RUR */
+
+aside.status__prepend:has(a[title="@rur@social.sley.nl"]) 
+    color: #b30000 !important;
+}
+
+/* Подсветка юзеров и доменов */
+
+a[title$="press.anyaforger.art"] .display-name__account {
+    color: #b30000 !important;
+}
+
+/* Mastodon Notes 
+/* 1. display-name всегда полностью виден */
+.display-name {
+    white-space: normal;
+    overflow: visible !important;
+    text-overflow: unset;
+}
+
+/* если внутри flex-контейнера — критично */
+.display-name__account,
+.display-name__html {
+    overflow: visible;
+    text-overflow: unset;
+    white-space: nowrap; /* username обычно лучше в одну строку */
+}
+
+/* 2. gm-note — clamp на 3 строки */
+.gm-note {
+    display: -webkit-inline-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+
+    overflow: hidden;
+    white-space: normal;
+
+    word-break: break-word;
+
+    margin-left: 6px;
+    font-size: 0.8em;
+    line-height: 1em;
+    opacity: 0.6;
+} */
+
+// чиним NOSTR
+._account_timeline_components__handleHelpButton svg {
+  display: block;
+}
+
+._account_timeline_components__handleHelpButton {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+
+/* Скрытие авторов */
+.gm-hidden-placeholder {
+    font-style: italic;
+    color: #999;
+    padding: 6px;
+    border: 1px dashed #ccc;
+    margin-bottom: 6px;
+    cursor: pointer;
+}
+
+.compose-form__highlightable {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* футер — как обычно, снизу */
+.compose-form__footer {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-right: 36px;
+}
+
+/* дропдауны — позиционируем справа от футера */
+.compose-form__dropdowns {
+  position: absolute;
+  right: 0;
+  bottom: 0; /* прижимаем к нижнему краю блока */
+  transform: translateY(-7%); /* можно подогнать по высоте */
+}
+/* это превьюшки загрузки */
+.compose-form__upload__thumbnail {
+    background-size: contain !important;
+    background-position: center;
+    background-repeat: no-repeat;
+}	
+
+// Иконка ретвита
+.status__prepend__icon {width: 32px !important; height: 32px !important;} 
+.icon-retweet {width: 32px !important; height: 32px !important;}
+
+.secondary-post-button {padding-top: 0px;}
+/* columns-area__panels__pane columns-area__panels__pane--start columns-area__panels__pane--navigational правая колонка одноколонника */
+
+/*
+.status__action-bar__button-wrapper .status__action-bar__button .icon-retweet {display: none} /* продвижение */
+.icon-button {
+    min-width: 5px;
+    min-height: 5px;
+}
+*/
+
+/* Многоколонник  */
+._comp_column__root {flex: auto !important}
+.column {flex:1 0 auto}
+.drawer {width: 380px}
+
+
+/* Bird */
+.compose-panel, .columns-area__panels__pane--compositional {width: 325px}
+/* .navigation-panel, columns-area__panels__pane--navigational {width: 235px} это вроде мешает сжатому виду */
+.columns-area__panels__pane {max-width: 235px;} /* поменял min на max */
+.columns-area__panels__pane__inner {width: min-content} /* поменял width: auto */
+/* Вот это надо в 235px
+columns-area__panels__pane columns-area__panels__pane--start */
+
+.media-gallery__item.letterbox {background: transparent}
+.zoomable-image img {
+	max-height: 100%;
+}
+
+.drawer__inner__mastodon {display: none}
+
+/* Плашка поверх картинков */
+.picture-in-picture__footer {backdrop-filter: none}
+
+.mention.hashtag.status-link {border-color: #434a5d}
+
+.u-url {
+    color: #c979ff !important;
+}
+
+/* ХЕШТЕГИ */
+.hashtag {
+    color: #bfe0bd !important;
+    border-style: unset !important;
+}
+
+.dropdown-button {width: 32px}
+.compose-form__footer {flex-direction: row-reverse;}
+.compose-form__dropdowns {flex-direction: column; align-self: flex-end;} /* Вот это поменял для выравнивания языка и видимости по низу */
+.compose-form__actions {flex: 1 0 auto; gap: 6px; width: min-content;}
+.button.secondary-post-button {padding-bottom: 3px !important;}
+
+
+// Это отключается в настройках .hover-card {display:none}
+
+// .emojione.custom-emoji:hover {height: 48px; width:48px;}
+
+.icon.icon-bell {padding-top: 4px;}
+
+/* кнопка спрятать */
+.media-gallery__actions {display:none}
+
+
+/* Превьюшка */
+.status__content__text status__content__text--visible {max-height: none}
+/*.status__content__read-more-button {visibility: hidden}*/
+
+.status-card__title, .status-card__description {
+    white-space: normal;
+    -webkit-line-clamp: unset !important;
+}
+a.status-card {
+    flex-direction: column;
+    align-items: flex-start
+}
+
+.status-card__image, .status-card__image-image, .status-card__image-preview {
+    border-end-start-radius: 0px !important;
+    border-end-end-radius: 8px !important;
+}
+
+/*
+.status-card__content {
+    position: relative;
+    top: -100px;
+}
+
+.status-card__title, .status-card__host {
+    margin-left: 100px
+} */
+
+/* Полные картинки */
+
+.compose-form__upload {
+    aspect-ratio: unset !important;
+}
+
+.media-gallery--layout-1 {
+    aspect-ratio: unset !important;
+}
+
+.media-gallery {
+    aspect-ratio: unset !important;
+}
+
+
+/* Скрытие длиннопостов под кнопкой «Еще...» 
+.status__content.status__content--collapsed {max-height: 900px;} */
+/* .status__content__read-more-button {display: none;} */
+.status__content.status__content--collapsed {
+  max-height: none;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 30; /* количество строк, которые должны быть видны */
+  -webkit-box-orient: vertical;
+}
+
+
+/* Это для аддона предпросмотра */
+#link_preview_icon {
+    left: 480px !important;
+    top: 26px  !important;
+}
+
+/* раскраска аккаунтов */
+.highlight-account {
+    color: #b30000 !important;  /* Сделает текст красным */
+    font-weight: bold !important;  /* Сделает жирным */
+}
+.personal-user-note {
+    color: #b30000 !important;  /* Сделает текст красным */
+    font-weight: bold !important;  /* Сделает жирным */
+}
+/* Ради прикола — переносы */
+.status__content__text {
+    hyphens: auto; line-height: 1.5;
+    hyphenate-limit-chars: 6 3;
+}
+/* Это не работает
+.status__content__text p::after {
+  content: "\00A0test"; 
+  white-space: nowrap;
+  display:none;
+}
+*/
+
+/* Тест иконок для выпадающих списков - тоже нихера не работает...
+.dropdown-menu__container__list {
+  list-style-position: inside;
+  list-style-type: "\1F6AB";
+}
+.dropdown-menu__item--dangerous::marker {
+  content: "\1F6AB";
+}
+*/
+
+/* Это для просмотрщика Markdown */
+
+div.status__content__text.status__content__text--visible[style*="border-top"] p {
+  padding-bottom: 0.5em;  
+
+}
