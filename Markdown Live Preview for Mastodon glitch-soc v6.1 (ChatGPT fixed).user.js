@@ -4,11 +4,7 @@
 // @namespace http://tampermonkey.net/
 // @description Improved Markdown preview with sticky scroll
 // @author Johan
-// @match *://tilde.zone/deck/*
 // @match https://matthewdeanmartin.github.io/*
-// @match *://toot.cat/deck/*
-// @match *://*.s.cafe/deck/*
-// @match        *://*.infosec.space/deck/*
 // @grant none
 // ==/UserScript==
 (function() {
