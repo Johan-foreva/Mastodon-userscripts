@@ -2,9 +2,6 @@
 // @name         Button triggers LI click & hide menu
 // @description  Button triggers LI click & hide menu
 // @version      0.1
-// @match        https://cr8r.gg/*
-// @match        https://tilde.zone/*
-// @match        *://*.s.cafe/deck/*
 // @match        https://matthewdeanmartin.github.io/*
 // @run-at       document-idle
 // ==/UserScript==
