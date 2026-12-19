@@ -1,7 +1,8 @@
+
 // ==UserScript==
 // @name         Mastodon Inline Google Translate
 // @namespace    mastodon-inline-translate
-// @version      0.1.0
+// @version      0.1.1
 // @description  Inline translation of Mastodon posts using Google Translate
 // @match        https://matthewdeanmartin.github.io/*
 // @grant        GM_xmlhttpRequest
@@ -41,32 +42,45 @@
         });
     }
 
+
     async function getGoogleKey() {
-        if (googleKey) return googleKey;
-        if (keyPromise) return keyPromise;
+        if (googleKey) {
+            return googleKey;
+        }
+
+        if (keyPromise) {
+            return keyPromise;
+        }
 
         keyPromise = (async () => {
             try {
                 const response = await gmRequest({
                     method: 'GET',
                     url: GOOGLE_AUTH_URL,
-                    timeout: 15000
+                    responseType: 'text',
+                    timeout: 30000
                 });
 
                 const match = response.responseText.match(
-                    /['"]x\-goog\-api\-key['"]\s*:\s*['"](\w{39})['"]/i
+                    /"x-goog-api-key"\s*:\s*"([^"]+)"/
                 );
 
-                googleKey = match ? match[1] : FALLBACK_KEY;
+                if (match) {
+                    return match[1];
+                }
             } catch (error) {
-                googleKey = FALLBACK_KEY;
+                console.warn(
+                    '[Mastodon Translate] Не удалось получить ключ Google:',
+                    error
+                );
             }
 
-            return googleKey;
+            return FALLBACK_KEY;
         })();
 
         try {
-            return await keyPromise;
+            googleKey = await keyPromise;
+            return googleKey;
         } finally {
             keyPromise = null;
         }
