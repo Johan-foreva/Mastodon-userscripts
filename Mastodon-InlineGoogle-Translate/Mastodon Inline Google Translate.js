@@ -1,8 +1,7 @@
-
 // ==UserScript==
 // @name         Mastodon Inline Google Translate
 // @namespace    mastodon-inline-translate
-// @version      0.1.1
+// @version      0.1.2
 // @description  Inline translation of Mastodon posts using Google Translate
 // @match        https://matthewdeanmartin.github.io/*
 // @grant        GM_xmlhttpRequest
@@ -189,28 +188,30 @@
     }
 
     // Переводим абзац, временно заменяя ссылки маркерами.
+
     function prepareParagraph(paragraph) {
         const copy = paragraph.cloneNode(true);
-        const links = [];
+        const protectedElements = [];
 
-        copy.querySelectorAll('a').forEach((link, index) => {
-            const marker = `\uE000LINK${index}\uE001`;
+        copy.querySelectorAll('a, img.emojione').forEach((element, index) => {
+            const marker = `KNIL_${index}`;
 
-            links.push({
+            protectedElements.push({
                 marker,
-                node: link.cloneNode(true)
+                node: element.cloneNode(true)
             });
 
-            link.replaceWith(document.createTextNode(marker));
+            element.replaceWith(document.createTextNode(marker));
         });
 
         return {
             text: htmlToText(copy),
-            links
+            links: protectedElements
         };
     }
 
     // Собираем HTML из переведённого текста и исходных ссылок.
+
     function rebuildParagraph(text, links) {
         const fragment = document.createDocumentFragment();
 
@@ -218,7 +219,7 @@
             links.map(item => [item.marker, item.node])
         );
 
-        const markerRegex = /\uE000LINK\d+\uE001/g;
+        const markerRegex = /KNIL_\d+/g;
 
         let position = 0;
         let match;
@@ -244,10 +245,10 @@
         while ((match = markerRegex.exec(text)) !== null) {
             appendText(text.slice(position, match.index));
 
-            const link = markers.get(match[0]);
+            const element = markers.get(match[0]);
 
-            if (link) {
-                fragment.appendChild(link);
+            if (element) {
+                fragment.appendChild(element);
                 markers.delete(match[0]);
             } else {
                 appendText(match[0]);
@@ -258,10 +259,10 @@
 
         appendText(text.slice(position));
 
-        // Если Google потерял маркер, ссылки не выбрасываем.
-        for (const link of markers.values()) {
+        // Если Google потерял маркер, элементы не выбрасываем.
+        for (const element of markers.values()) {
             fragment.appendChild(document.createTextNode(' '));
-            fragment.appendChild(link);
+            fragment.appendChild(element);
         }
 
         return fragment;
