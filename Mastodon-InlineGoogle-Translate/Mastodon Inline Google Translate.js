@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Mastodon Inline Google Translate
 // @namespace    mastodon-inline-translate
-// @version      0.1.2
+// @version      0.1.3
 // @description  Inline translation of Mastodon posts using Google Translate
 // @match        https://matthewdeanmartin.github.io/*
 // @grant        GM_xmlhttpRequest
@@ -285,12 +285,9 @@
 
         const originalHTML = element.innerHTML;
 
-        const paragraphs = [...element.querySelectorAll('p')];
-
-        if (!paragraphs.length) {
-            button.title = 'В посте не найдены абзацы';
-            return;
-        }
+        const paragraphs = element.querySelectorAll('p').length
+            ? [...element.querySelectorAll('p')]
+            : [element];
 
         const prepared = paragraphs.map(prepareParagraph);
 
